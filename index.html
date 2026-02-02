@@ -3,220 +3,228 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chmurkowe zadania ☁️</title>
+<title>Dla Karola 💙</title>
 
 <style>
-    body {
-        margin: 0;
-        min-height: 100vh;
-        background: linear-gradient(#b3e5fc, #e1f5fe);
-        font-family: Arial, sans-serif;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 20px;
-        overflow: hidden;
-    }
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(#7ec8ff, #ffffff);
+    height: 100vh;
+    overflow: hidden;
+    touch-action: manipulation;
+  }
 
-    .container {
-        width: 100%;
-        max-width: 500px;
-        text-align: center;
-        z-index: 2;
-    }
+  /* ===== POWITANIE ===== */
+  .welcome {
+    text-align: center;
+    padding: 18px 20px 10px;
+    color: #03396c;
+    position: relative;
+    z-index: 5;
+  }
 
-    h1 {
-        font-size: 22px;
-        color: #01579b;
-        margin-bottom: 10px;
-    }
+  .welcome h1 {
+    margin-bottom: 4px;
+    font-size: 1.9em;
+  }
 
-    .hearts-counter {
-        font-size: 18px;
-        margin-bottom: 20px;
-        color: #e91e63;
-    }
+  .welcome p {
+    margin: 4px 0;
+    font-size: 1.05em;
+  }
 
-    .clouds {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-        gap: 20px;
-    }
+  .counter {
+    margin-top: 8px;
+    font-size: 1.15em;
+    color: #d63384;
+    font-weight: bold;
+  }
 
+  /* ===== CHMURKI ===== */
+  .cloud {
+    position: absolute;
+    width: 140px;
+    height: 75px;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.95;
+    animation: move linear infinite;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cloud::before,
+  .cloud::after {
+    content: "";
+    position: absolute;
+    background: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    top: -30px;
+  }
+
+  .cloud::before { left: 15px; }
+  .cloud::after { right: 15px; }
+
+  @keyframes move {
+    from { left: -170px; }
+    to { left: 110%; }
+  }
+
+  /* ===== MODAL ===== */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+
+  .modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    max-width: 320px;
+    width: 85%;
+  }
+
+  .modal-content h2 {
+    color: #d63384;
+    margin-top: 0;
+  }
+
+  .close {
+    margin-top: 15px;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 20px;
+    background: #ff6f91;
+    color: white;
+    font-size: 1em;
+  }
+
+  /* ===== SERDUSZKA ===== */
+  .heart {
+    position: absolute;
+    color: rgba(255,0,100,0.6);
+    font-size: 18px;
+    animation: floatUp 6s linear infinite;
+  }
+
+  @keyframes floatUp {
+    from {
+      transform: translateY(100vh);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-10vh);
+      opacity: 0;
+    }
+  }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 600px) {
     .cloud {
-        height: 80px;
-        background: white;
-        border-radius: 50px;
-        position: relative;
-        cursor: pointer;
-        box-shadow: 0 8px 16px rgba(0,0,0,0.15);
-        animation: float 4s ease-in-out infinite;
-        transition: transform 0.2s;
+      width: 120px;
+      height: 65px;
     }
-
-    .cloud:nth-child(even) {
-        animation-delay: 2s;
+    .welcome h1 {
+      font-size: 1.6em;
     }
-
-    .cloud::before,
-    .cloud::after {
-        content: "";
-        position: absolute;
-        background: white;
-        border-radius: 50%;
-    }
-
-    .cloud::before {
-        width: 40px;
-        height: 40px;
-        top: -20px;
-        left: 15px;
-    }
-
-    .cloud::after {
-        width: 55px;
-        height: 55px;
-        top: -30px;
-        right: 15px;
-    }
-
-    .cloud:hover {
-        transform: scale(1.08);
-    }
-
-    @keyframes float {
-        0% { transform: translateY(0); }
-        50% { transform: translateY(-8px); }
-        100% { transform: translateY(0); }
-    }
-
-    /* MODAL */
-    .modal {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(0,0,0,0.4);
-        justify-content: center;
-        align-items: center;
-        padding: 20px;
-        z-index: 5;
-    }
-
-    .modal-content {
-        background: white;
-        border-radius: 20px;
-        padding: 25px;
-        text-align: center;
-        max-width: 320px;
-        font-size: 18px;
-        animation: pop 0.3s ease;
-    }
-
-    @keyframes pop {
-        from { transform: scale(0.8); opacity: 0; }
-        to { transform: scale(1); opacity: 1; }
-    }
-
-    .close {
-        margin-top: 15px;
-        padding: 8px 18px;
-        border: none;
-        border-radius: 14px;
-        background: #81d4fa;
-        cursor: pointer;
-        font-size: 16px;
-    }
-
-    /* LATAJĄCE SERCA */
-    .heart {
-        position: fixed;
-        bottom: -20px;
-        color: #e91e63;
-        font-size: 20px;
-        animation: fly 6s linear forwards;
-        z-index: 1;
-        pointer-events: none;
-    }
-
-    @keyframes fly {
-        0% {
-            transform: translateY(0) scale(1);
-            opacity: 1;
-        }
-        100% {
-            transform: translateY(-110vh) scale(1.5);
-            opacity: 0;
-        }
-    }
+  }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-    <h1>Wybierz swoją chmurkę, kochanie ☁️<br>Każda kryje coś tylko dla nas 💙</h1>
-    <div class="hearts-counter">Zdobyte serduszka: ❤️ <span id="heartCount">0</span></div>
-
-    <div class="clouds">
-        <div class="cloud" onclick="showTask()"></div>
-        <div class="cloud" onclick="showTask()"></div>
-        <div class="cloud" onclick="showTask()"></div>
-        <div class="cloud" onclick="showTask()"></div>
-        <div class="cloud" onclick="showTask()"></div>
-        <div class="cloud" onclick="showTask()"></div>
-        <div class="cloud" onclick="showTask()"></div>
-        <div class="cloud" onclick="showTask()"></div>
-        <div class="cloud" onclick="showTask()"></div>
-    </div>
+<div class="welcome">
+  <h1>💙 Karolu</h1>
+  <p>ta strona jest od <strong>Alicji</strong> tylko dla Ciebie</p>
+  <p>Dotknij chmurki ☁️ i zobacz, co dziś robimy razem</p>
+  <div class="counter" id="counter"></div>
 </div>
 
+<!-- DŹWIĘK -->
+<audio id="sound">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-bubble-pop-up-alert-notification-2357.mp3" type="audio/mpeg">
+</audio>
+
+<!-- CHMURKI – KAŻDA = JEDNO ZADANIE -->
+<div class="cloud" style="top:150px; animation-duration:50s;"
+     onclick="showTask('Daj mi buziaka 💋')">☁️</div>
+
+<div class="cloud" style="top:230px; animation-duration:65s;"
+     onclick="showTask('Spełnij moje marzenie ✨')">☁️</div>
+
+<div class="cloud" style="top:310px; animation-duration:55s;"
+     onclick="showTask('Weźmy ślub 💍')">☁️</div>
+
+<div class="cloud" style="top:390px; animation-duration:75s;"
+     onclick="showTask('Zabierz mnie na randkę 🌹')">☁️</div>
+
+<div class="cloud" style="top:470px; animation-duration:60s;"
+     onclick="showTask('Zrób mi masaż 💆‍♀️')">☁️</div>
+
+<div class="cloud" style="top:550px; animation-duration:70s;"
+     onclick="showTask('Zostawmy telefony i pobądźmy ze sobą 💙')">☁️</div>
+
+<div class="cloud" style="top:630px; animation-duration:58s;"
+     onclick="showTask('Wybierz film na wieczór 🎬')">☁️</div>
+
+<div class="cloud" style="top:710px; animation-duration:80s;"
+     onclick="showTask('Seks seks seks 🔥')">☁️</div>
+
+<!-- MODAL -->
 <div class="modal" id="modal">
-    <div class="modal-content">
-        <div id="taskText"></div>
-        <button class="close" onclick="closeModal()">OK ❤️</button>
-    </div>
+  <div class="modal-content">
+    <h2>💌 Zadanie dla Karola</h2>
+    <p id="taskText"></p>
+    <button class="close" onclick="closeTask()">Zrobione 😘</button>
+  </div>
 </div>
 
 <script>
-    const tasks = [
-        "Wybierz film na dzisiejszy wieczór 🎬",
-        "Spełnij moje marzenie 👶🏻",
-        "Weźmy ślub 💍",
-        "Zrób mi herbatkę ☕",
-        "Zabierz mnie na randkę 💕",
-        "Daj mi buziaka 😘",
-        "Seks seks seks 🔥",
-        "Wyłączmy telefony i zajmijmy się sobą 📵❤️",
-        "Zrób masaż 💆‍♀️"
-    ];
+  /* ===== LICZNIK DNI ===== */
+  const startDate = new Date(2017, 11, 23); // 23 grudnia 2017 (miesiące od 0)
+  const today = new Date();
+  const diffTime = today - startDate;
+  const daysTogether = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+  document.getElementById("counter").innerText =
+    `Jesteśmy razem już ${daysTogether} dni 💕`;
 
-    let hearts = 0;
+  /* ===== MODAL + DŹWIĘK ===== */
+  const sound = document.getElementById("sound");
 
-    function showTask() {
-        const random = Math.floor(Math.random() * tasks.length);
-        document.getElementById("taskText").innerText = tasks[random];
-        document.getElementById("modal").style.display = "flex";
-        hearts++;
-        document.getElementById("heartCount").innerText = hearts;
-    }
+  function showTask(text) {
+    sound.currentTime = 0;
+    sound.play();
+    document.getElementById("taskText").innerText = text;
+    document.getElementById("modal").style.display = "flex";
+  }
 
-    function closeModal() {
-        document.getElementById("modal").style.display = "none";
-    }
+  function closeTask() {
+    document.getElementById("modal").style.display = "none";
+  }
 
-    // GENEROWANIE LATAJĄCYCH SERDUSZEK
-    setInterval(() => {
-        const heart = document.createElement("div");
-        heart.classList.add("heart");
-        heart.innerText = "❤️";
-        heart.style.left = Math.random() * 100 + "vw";
-        heart.style.fontSize = (16 + Math.random() * 20) + "px";
-        document.body.appendChild(heart);
+  /* ===== SERDUSZKA ===== */
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
 
-        setTimeout(() => {
-            heart.remove();
-        }, 6000);
-    }, 700);
+  setInterval(createHeart, 500);
 </script>
 
 </body>
